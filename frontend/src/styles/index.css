@@ -1,0 +1,171 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vox-navy: #132238;
+  --vox-ivory: #faf9f6;
+  --vox-cream: #f1efe9;
+  --vox-amber: #f59e0b;
+  --vox-teal: #0d9488;
+  --vox-red: #dc2626;
+}
+
+html {
+  font-size: 16px;
+}
+
+html.vox-text-large {
+  font-size: 18px;
+}
+
+html.vox-text-xlarge {
+  font-size: 20px;
+}
+
+/* High contrast mode overrides */
+html.vox-high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.vox-high-contrast.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.vox-high-contrast .vox-card {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+html.vox-high-contrast.dark .vox-card {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 3px solid #ffffff !important;
+}
+
+html.vox-high-contrast .vox-hero-dark {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 3px solid #ffea00 !important;
+}
+
+html.vox-high-contrast .vox-btn-primary {
+  background-color: #000000 !important;
+  color: #ffea00 !important;
+  border: 3px solid #ffea00 !important;
+}
+
+/* Accessible focus outlines */
+*:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Minimal, calming ambient & voice animations (respects OS reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes vox-mesh-drift-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(2%, 2.5%, 0) scale(1.06);
+    }
+  }
+
+  @keyframes vox-mesh-drift-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1.02);
+    }
+    50% {
+      transform: translate3d(-2.5%, -2%, 0) scale(1.07);
+    }
+  }
+
+  @keyframes vox-soundwave-pulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.65;
+    }
+    70% {
+      transform: scale(1.16);
+      opacity: 0.12;
+    }
+    100% {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+  }
+
+  .vox-animate-mesh-a {
+    animation: vox-mesh-drift-a 20s ease-in-out infinite;
+  }
+
+  .vox-animate-mesh-b {
+    animation: vox-mesh-drift-b 20s ease-in-out infinite;
+  }
+
+  .vox-animate-wave-1 {
+    animation: vox-soundwave-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .vox-animate-wave-2 {
+    animation: vox-soundwave-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .vox-card {
+    @apply rounded-2xl bg-white/85 dark:bg-[#1B2230]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-sm text-slate-900 dark:text-slate-50;
+  }
+
+  .vox-surface-subtle {
+    @apply rounded-xl bg-slate-50/90 dark:bg-[#12161F]/70 border border-slate-200/70 dark:border-white/10 text-slate-900 dark:text-slate-100;
+  }
+
+  .vox-input {
+    @apply rounded-xl border border-slate-300/90 dark:border-white/15 bg-white/95 dark:bg-[#12161F]/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3.5 py-2.5 min-h-[44px];
+  }
+
+  .vox-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#132238] text-white dark:bg-amber-400 dark:text-slate-950 font-semibold px-5 py-3 min-h-[48px] hover:bg-[#1E3354] dark:hover:bg-amber-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+
+  .vox-btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3 min-h-[48px] transition-colors disabled:opacity-50 shadow-sm;
+  }
+
+  .vox-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white/90 dark:bg-white/10 text-slate-900 dark:text-slate-100 border border-slate-200/90 dark:border-white/15 font-semibold px-5 py-3 min-h-[48px] hover:bg-slate-100 dark:hover:bg-white/15 transition-colors disabled:opacity-50;
+  }
+
+  .vox-btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 text-white font-semibold px-5 py-3 min-h-[48px] hover:bg-teal-700 transition-colors disabled:opacity-50 shadow-sm;
+  }
+
+  .vox-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 text-white font-semibold px-5 py-3 min-h-[48px] hover:bg-red-700 transition-colors disabled:opacity-50 shadow-sm;
+  }
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
